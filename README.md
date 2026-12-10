@@ -29,7 +29,7 @@ An unofficial, fully static WebHID firmware flasher for the **VIFLY WhoopStor 3*
 
 1. Disconnect batteries and every other connection from the WhoopStor.
 2. Open the [hosted flasher](https://denes.kelenyi.com/experiments/whoopstor3flasher/).
-3. Hold the WhoopStor button while connecting USB to the computer. Release the button after the device is recognized.
+3. Hold both WhoopStor buttons while connecting USB to the computer. Release both buttons after the device is recognized.
 4. Click **Connect with WebHID** and select **STC USB Writer** (some systems may call it **USB-ISP**). Its USB IDs are `34bf:1001`.
 5. Confirm that the page says **HID open**. Connecting only opens HID; no bootloader command is sent yet.
 6. Check the confirmation box and click **Flash v1.20B**.
