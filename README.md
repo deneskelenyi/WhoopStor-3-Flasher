@@ -2,7 +2,7 @@
 
 An unofficial, fully static WebHID firmware flasher for the **VIFLY WhoopStor 3**. It uploads the extracted **v1.20B-20261207** firmware directly from desktop Chrome or Edge—without Windows, a native helper, drivers, a backend, or a build step.
 
-**[Open the hosted flasher](https://deneskelenyi.github.io/WhoopStor-3-Flasher/)**
+**[Open the hosted flasher](https://denes.kelenyi.com/experiments/whoopstor3flasher/) · [Project overview](https://denes.kelenyi.com/projects/whoopstor-3-flasher/)**
 
 > **Use at your own risk.** Flashing erases the existing application. This project is not affiliated with or endorsed by VIFLY. A failed application write normally requires re-entering USB Writer mode and reflashing; recovery is likely, but not guaranteed.
 
@@ -28,7 +28,7 @@ An unofficial, fully static WebHID firmware flasher for the **VIFLY WhoopStor 3*
 ## Flash firmware
 
 1. Disconnect batteries and every other connection from the WhoopStor.
-2. Open the [hosted flasher](https://deneskelenyi.github.io/WhoopStor-3-Flasher/).
+2. Open the [hosted flasher](https://denes.kelenyi.com/experiments/whoopstor3flasher/).
 3. Hold the WhoopStor button while connecting USB to the computer. Release the button after the device is recognized.
 4. Click **Connect with WebHID** and select **STC USB Writer** (some systems may call it **USB-ISP**). Its USB IDs are `34bf:1001`.
 5. Confirm that the page says **HID open**. Connecting only opens HID; no bootloader command is sent yet.
@@ -86,7 +86,7 @@ Open <http://127.0.0.1:8765/>. No dependencies are installed and no code runs on
 
 ## Deploy
 
-Publish the complete repository on any static HTTPS host. GitHub Pages serves the live version directly from the `main` branch. Keep the firmware file and JavaScript module paths unchanged.
+Publish the complete repository on any static HTTPS host. The [project overview](https://denes.kelenyi.com/projects/whoopstor-3-flasher/) links to the independently hosted [live flasher](https://denes.kelenyi.com/experiments/whoopstor3flasher/). Keep the firmware file and JavaScript module paths unchanged.
 
 ## Privacy
 
