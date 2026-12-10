@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WhoopStor 3 Web Flasher</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">VIFLY WhoopStor 3 · STC USB Writer</p>
+      <h1>Firmware flasher</h1>
+      <p>Upload the extracted v1.20B image directly from your browser. No install, no backend, and no firmware decryption.</p>
+    </header>
+
+    <div id="support" class="notice hidden" role="alert"></div>
+
+    <section class="panel" aria-labelledby="firmware-title">
+      <div class="section-heading">
+        <div>
+          <p class="step">01 · Firmware</p>
+          <h2 id="firmware-title">WhoopStor 3 <span>v1.20B-20261207</span></h2>
+        </div>
+        <span id="firmware-status" class="badge">Checking</span>
+      </div>
+      <dl class="details">
+        <div><dt>Target</dt><dd>STC8H8K64U · chip ID 0xF784</dd></div>
+        <div><dt>Image</dt><dd>47,508 bytes · encrypted transfer image</dd></div>
+        <div class="hash"><dt>SHA-256</dt><dd>b833846696b72b77fede4887ad9db5b972ce4f76f09711965ec154b853d0e7b8</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="device-title">
+      <p class="step">02 · Bootloader</p>
+      <h2 id="device-title">Connect in USB Writer mode</h2>
+      <ol class="instructions">
+        <li>Disconnect batteries and all other connections from the WhoopStor.</li>
+        <li>Press and hold its button while connecting USB to this computer.</li>
+        <li>Release the button after the device is recognized, then select <strong>STC USB Writer</strong> below.</li>
+      </ol>
+      <div class="actions">
+        <button id="connect" class="secondary">Connect with WebHID</button>
+        <span id="device-status" class="device-status">Not connected</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="flash-title">
+      <p class="step">03 · Upload</p>
+      <h2 id="flash-title">Write the application</h2>
+      <p class="warning">Flashing erases the current application. Keep USB connected throughout. Hardware option bytes are left untouched.</p>
+      <label class="confirmation">
+        <input id="confirm" type="checkbox">
+        <span>I am using a WhoopStor 3 in bootloader mode and understand that a failed application write requires reflashing.</span>
+      </label>
+      <div class="actions">
+        <button id="flash" disabled>Flash v1.20B</button>
+        <button id="stop" class="secondary hidden">Stop</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="progress-text">Waiting for a confirmed device</span><span id="progress-count"></span></div>
+        <progress id="progress" max="100" value="0"></progress>
+      </div>
+    </section>
+
+    <section class="panel log-panel" aria-labelledby="log-title">
+      <div class="section-heading">
+        <h2 id="log-title">Activity</h2>
+        <button id="clear-log" class="text-button">Clear</button>
+      </div>
+      <pre id="log" aria-live="polite">Ready. Firmware and MCU checks run before erase.</pre>
+    </section>
+
+    <footer>
+      <p>Use a desktop browser with WebHID (Chrome or Edge) over localhost or HTTPS. Connect only opens HID; firmware validation and MCU identification run before erase. A successful upload means the bootloader accepted every page; it is not a read-back verification. If anything fails, disconnect everything, then re-enter bootloader mode and flash again.</p>
+      <p class="experimental">Experimental static reimplementation of the stock updater. Successfully tested with the bundled v1.20B image on a physical WhoopStor 3. Use at your own risk.</p>
+    </footer>
+  </main>
+  <script type="module" src="./app.js?v=webhid-20261210-2"></script>
+</body>
+</html>
